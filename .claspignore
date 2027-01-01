@@ -1,0 +1,7 @@
+README_VSCODE.txt
+.clasp.json.example
+stages/**
+website/**
+*.txt
+*.md
+*.zip

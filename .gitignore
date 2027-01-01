@@ -1,0 +1,29 @@
+# Credentials and local Apps Script connection
+.clasp.json
+.clasprc.json
+credentials.json
+
+# Local dependencies and secrets
+node_modules/
+.env
+.env.*
+!.env.example
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+
+# Local output and data backups
+*.xlsx
+*.xlsm
+*.csv
+backup/
+tmp/
+
+# Keep the fictional database template in the repository
+!database/
+!database/Puri_Asri_3_Database_Template.xlsx
+
+# Local reference snapshots and legacy website backups
+archive/

@@ -1,0 +1,46 @@
+MEMBUAT REPOSITORY GITHUB PRIVATE
+Puri Asri 3 - Sukamanah RT 026
+
+Catatan
+-------
+Folder ini sudah disiapkan sebagai project Git. Saya tidak membuat repo langsung
+di akun GitHub kamu karena prosesnya membutuhkan login dan izin dari akunmu.
+
+Cara paling mudah melalui GitHub website
+----------------------------------------
+1. Buka github.com dan login.
+2. Klik tombol + -> New repository.
+3. Isi nama, misalnya:
+
+   puri-asri-3-sukamanah
+
+4. Pilih Private.
+5. Jangan centang Add a README, .gitignore, atau license karena folder lokal
+   sudah memiliki file tersebut.
+6. Klik Create repository.
+7. Salin URL HTTPS repository yang baru dibuat.
+
+Lalu di Terminal VS Code dari folder project ini:
+
+git init
+git add .
+git commit -m "Initial Puri Asri 3 citizen portal"
+git branch -M main
+git remote add origin https://github.com/USERNAME/puri-asri-3-sukamanah.git
+git push -u origin main
+
+Ganti USERNAME dan URL dengan milikmu.
+
+Jika Git meminta login
+----------------------
+GitHub biasanya memakai browser login atau Personal Access Token, bukan
+password GitHub biasa. Jangan menempelkan token ke chat atau menyimpan token
+di file project.
+
+Pengecekan setelah push
+-----------------------
+[ ] Repository berstatus Private.
+[ ] Code.gs terlihat di folder apps-script.
+[ ] .clasp.json tidak ikut ter-upload.
+[ ] .clasprc.json tidak ikut ter-upload.
+[ ] Tidak ada password, OTP, atau API token sungguhan di repository.

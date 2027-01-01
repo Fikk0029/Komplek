@@ -1,0 +1,12 @@
+{
+  "name": "puri-asri-3-vscode",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Google Apps Script project untuk Puri Asri 3 Sukamanah",
+  "scripts": {
+    "pull": "clasp pull",
+    "push": "clasp push",
+    "open": "clasp open-script",
+    "deploy": "clasp version \"Update dari VS Code\" && clasp deployments"
+  }
+}

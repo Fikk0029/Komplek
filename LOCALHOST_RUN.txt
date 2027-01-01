@@ -1,0 +1,36 @@
+MENJALANKAN WEBSITE DI LOCALHOST
+Puri Asri 3 - Sukamanah RT 026
+
+Cara paling mudah dengan Python
+-------------------------------
+1. Buka VS Code dan buka folder project Puri_Asri_3_VSCode.
+2. Buka Terminal -> New Terminal.
+3. Jalankan:
+
+   cd website
+   python -m http.server 5500
+
+4. Buka browser ke http://localhost:5500
+5. Untuk menghentikan server, tekan Ctrl+C di terminal.
+
+Jika Python tidak ditemukan
+---------------------------
+Di Windows, coba:
+
+   py -m http.server 5500
+
+Jangan membuka index.html dengan double click jika ingin menguji fetch API.
+Gunakan Live Server VS Code atau Python server agar halaman berjalan melalui
+http://localhost.
+
+Koneksi ke Apps Script
+----------------------
+1. Deploy Apps Script sebagai Web App.
+2. Salin URL berakhiran /exec.
+3. Buka website/config.js.
+4. Isi API_URL.
+5. Refresh halaman localhost.
+6. Buka Panel Admin -> Sinkronkan API.
+
+Admin demo dan perubahan kegiatan pada source awal disimpan di localStorage,
+bukan Google Sheet. Koneksi write/admin diaktifkan setelah API baca berhasil.

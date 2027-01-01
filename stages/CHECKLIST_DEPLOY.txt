@@ -1,0 +1,58 @@
+CHECKLIST DEPLOY GOOGLE APPS SCRIPT
+
+Tahap 1 - tes hidup
+--------------------
+[ ] Google Sheet sudah dibuat dari Excel.
+[ ] Extensions -> Apps Script sudah dibuka.
+[ ] 01_CODE_TEST.gs ditempel ke Code.gs.
+[ ] Klik Save.
+[ ] Deploy -> New deployment -> Web app.
+[ ] Execute as: Me.
+[ ] Who has access: Anyone.
+[ ] URL /exec dibuka.
+[ ] Muncul ok: true.
+
+Tahap 2 - API baca
+------------------
+[ ] Kode diganti dengan 02_API_BACA.gs.
+[ ] SPREADSHEET_ID sudah diganti.
+[ ] Nama tab sesuai persis.
+[ ] Deploy -> Manage deployments -> ikon pensil.
+[ ] Pilih New version -> Deploy.
+[ ] Tes /exec?action=health.
+[ ] Tes /exec?action=public.
+[ ] Tes /exec?action=sheet&name=activities.
+
+Tahap 3 - admin prototype
+-------------------------
+[ ] API baca sudah berhasil.
+[ ] 03_API_ADMIN.gs ditempel.
+[ ] SPREADSHEET_ID sudah diganti.
+[ ] API_TOKEN sudah diganti dengan token baru.
+[ ] Tab yang diedit memiliki kolom id.
+[ ] Tes add/update/delete memakai data fiktif.
+[ ] Backup Sheet dibuat sebelum data nyata dimasukkan.
+
+Error umum
+----------
+Script function not found: doGet
+  Pastikan file yang ditempel berisi function doGet dan sudah disimpan.
+
+Authorization required
+  Jalankan deploy menggunakan akun pemilik Sheet dan selesaikan izin Google.
+
+You do not have permission
+  Cek SPREADSHEET_ID, akun pemilik, dan akses Sheet.
+
+Tab tidak ditemukan
+  Nama tab pada kode harus sama persis, termasuk huruf besar/kecil dan spasi.
+
+URL menampilkan kode lama
+  Deploy ulang dengan Manage deployments -> New version.
+
+URL /dev tidak bisa dibuka warga
+  Gunakan URL /exec untuk deployment yang dipakai website.
+
+Website tidak menerima response
+  Kirim screenshot error. Bisa berkaitan dengan pembatasan browser/CORS dan
+  akan kita sesuaikan setelah struktur Apps Script berhasil.
