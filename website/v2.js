@@ -19,10 +19,38 @@ const safePic=s=>/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(s)?
 function applySettings(){
  slug=data.settings.name;
  document.documentElement.style.setProperty("--green",data.settings.color);
-$('link[rel="icon"]').href="assets/favicon.png?v=3";
+ $('link[rel="icon"]').href="assets/favicon.png?v=3";
+}
+function supabaseConfig(){
+ const c=window.PURI_ASRI_CONFIG||{};
+ return c.SUPABASE_URL&&c.SUPABASE_ANON_KEY?c:null;
+}
+function supabaseHeaders(){
+ const c=supabaseConfig();
+ return {apikey:c.SUPABASE_ANON_KEY,Authorization:"Bearer "+c.SUPABASE_ANON_KEY,"Content-Type":"application/json"};
+}
+async function supabaseData(){
+ const c=supabaseConfig();
+ const table=encodeURIComponent(c.SUPABASE_TABLE||"portal_data");
+ const resp=await fetch(`${c.SUPABASE_URL}/rest/v1/${table}?id=eq.1&select=data`,{headers:supabaseHeaders(),cache:"no-store"});
+ if(!resp.ok)throw Error("Supabase "+resp.status);
+ const rows=await resp.json();
+ return rows[0]?.data||null;
+}
+async function supabaseSave(next){
+ const c=supabaseConfig();
+ const table=encodeURIComponent(c.SUPABASE_TABLE||"portal_data");
+ const resp=await fetch(`${c.SUPABASE_URL}/rest/v1/${table}?id=eq.1`,{method:"PATCH",headers:{...supabaseHeaders(),Prefer:"return=minimal"},body:JSON.stringify({data:next,updated_at:new Date().toISOString()})});
+ if(!resp.ok)throw Error("Supabase "+resp.status);
+ return {rev:"supabase"};
 }
 async function api(name,obj){
  try{
+  if(name==="data"&&supabaseConfig()){
+   const remote=await supabaseData();
+   return {rev:"supabase",data:remote&&Object.keys(remote).length?remote:null};
+  }
+  if(name==="save"&&supabaseConfig())return await supabaseSave(obj.data);
   const apiUrl=window.PURI_ASRI_CONFIG&&window.PURI_ASRI_CONFIG.API_URL;
   if(name==="data"&&apiUrl){
    const publicResp=await fetch(apiUrl+"?action=public",{cache:"no-store"});
@@ -43,7 +71,7 @@ async function api(name,obj){
 function clearSession(){token="";sessionStorage.removeItem("pengurus")}
 async function boot(){
  try{
- const result=await api("data");rev=result.rev;data=result.data||defaults;
+  const result=await api("data");rev=result.rev;data=result.data||defaults;
  if(token)try{await api("check",{})}catch{clearSession()}
  }catch{data=defaults;offline=true;clearSession()}
  upgrade(data);expand(data);window.addEventListener("hashchange",route);route();
